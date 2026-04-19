@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Celeste</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .fondo {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #ff758c);
+        background-size: 400% 400%;
+        animation: fondoAnimado 8s ease infinite;
+        z-index: -1;
+    }
+
+    @keyframes fondoAnimado {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .flor {
+        position: absolute;
+        font-size: 28px;
+        animation: flotar 4s linear infinite;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(100vh); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    #contenedor {
+        position: relative;
+        margin-top: 120px;
+    }
+
+    button {
+        padding: 25px 50px;
+        font-size: 26px;
+        margin: 15px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        animation: latido 1s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    #mensaje {
+        margin-top: 40px;
+        font-size: 32px;
+        color: black;
+        display: none;
+        animation: aparecer 1s ease forwards;
+    }
+
+    @keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="fondo"></div>
+
+<h2>¿Me perdonas?</h2>
+
+<div id="contenedor">
+    <button id="siBtn" onclick="respuestaSi()">Sí 💗</button>
+    <button id="noBtn" onclick="respuestaNo()">No 😔</button>
+</div>
+
+<p id="mensaje"></p>
+
+<script>
+    function ocultarBotones() {
+        document.getElementById("siBtn").style.display = "none";
+        document.getElementById("noBtn").style.display = "none";
+    }
+
+    function respuestaSi() {
+        ocultarBotones();
+        const mensaje = document.getElementById("mensaje");
+        mensaje.innerText = "Enserio gracias por perdonarme no lo volvere a hacer gracias por darme una segunda oportunidad ademas quisiera verte el martes para hablar  puedes?";
+        mensaje.style.display = "block";
+    }
+
+    function respuestaNo() {
+        ocultarBotones();
+        const mensaje = document.getElementById("mensaje");
+        mensaje.innerText = "te entiendo perdonar a alguien que hablo de ti no es facil quisiera verte el martes para hablar puedes y quieres?:) no quiero tenerte de enemiga valoro mucho tu amistad aunque no hablamos mucho pero me caes muy bien y lo vuelvo a decir: LO SIENTO";
+        mensaje.style.display = "block";
+    }
+
+    function crearFlor() {
+        const flor = document.createElement("div");
+        flor.classList.add("flor");
+        flor.innerHTML = Math.random() > 0.5 ? "🌷" : "🌸";
+
+        flor.style.left = Math.random() * 100 + "vw";
+        flor.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+        document.body.appendChild(flor);
+
+        setTimeout(() => {
+            flor.remove();
+        }, 4000);
+    }
+
+    setInterval(crearFlor, 250);
+</script>
+
+</body>
+</html>
